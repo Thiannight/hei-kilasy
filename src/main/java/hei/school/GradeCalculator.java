@@ -17,6 +17,9 @@ public final class GradeCalculator {
     }
 
     public static int lateDays(LocalDate deadline, LocalDateTime submittedAt) {
+        if (deadline == null || submittedAt == null) {
+            return 0;
+        }
         LocalDateTime endOfDeadlineDay = deadline.plusDays(1).atStartOfDay();
         Duration delay = Duration.between(endOfDeadlineDay, submittedAt);
         if (delay.isNegative() || delay.isZero()) {
